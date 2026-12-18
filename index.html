@@ -51,13 +51,13 @@ button.danger{background:#758ba3}
   h1{font-size:20px}
   .topfield{height:65px;padding:6px}
   .topfield input,.topfield select{font-size:16px}
-  .identity{margin-bottom:15px;padding:8px 0 11px}
-  .section{margin-bottom:9px}
-  .section-head{height:38px;grid-template-columns:48px 1fr}
+  .identity{margin-bottom:13px;padding:7px 0 9px}
+  .section{margin-bottom:8px}
+  .section-head{height:40px;grid-template-columns:48px 1fr}
   .section-no{font-size:18px}
   .section-name{font-size:15px}
-  .entry{grid-template-columns:42px minmax(0,1fr);height:30px;min-height:0;align-items:stretch}
-  .entry textarea{width:100%;height:100%;min-height:0;max-height:none;padding:0 7px;font-size:13px;line-height:28px;overflow:hidden}
+  .entry{grid-template-columns:42px minmax(0,1fr);height:34px;min-height:0;align-items:stretch}
+  .entry textarea{width:100%;height:100%;min-height:0;max-height:none;padding:0 7px;font-size:13px;line-height:32px;overflow:hidden}
   .entry-no{align-items:center;padding:0}
   .actions{gap:5px}
   button{height:44px;font-size:12px;padding:0 2px}
@@ -109,12 +109,14 @@ button.danger{background:#758ba3}
   <div class="section-head"><div class="section-no">02</div><div class="section-name">未完成工作</div></div>
   <div class="entry"><div class="entry-no">1.</div><textarea rows="1" id="pending1" aria-label="未完成工作1"></textarea></div>
   <div class="entry"><div class="entry-no">2.</div><textarea rows="1" id="pending2" aria-label="未完成工作2"></textarea></div>
+  <div class="entry"><div class="entry-no">3.</div><textarea rows="1" id="pending3" aria-label="未完成工作3"></textarea></div>
 </section>
 
 <section class="section">
   <div class="section-head"><div class="section-no">03</div><div class="section-name">未解决问题</div></div>
   <div class="entry"><div class="entry-no">1.</div><textarea rows="1" id="issue1" aria-label="未解决问题1"></textarea></div>
   <div class="entry"><div class="entry-no">2.</div><textarea rows="1" id="issue2" aria-label="未解决问题2"></textarea></div>
+  <div class="entry"><div class="entry-no">3.</div><textarea rows="1" id="issue3" aria-label="未解决问题3"></textarea></div>
 </section>
 
 <div class="footer">每日工作总结 · 认真负责 · 持续进步</div>
@@ -130,7 +132,7 @@ button.danger{background:#758ba3}
 (function(){
 "use strict";
 var STORAGE_KEY="daily_work_report_local_v2";
-var ids=["date","shift","reporter","employeeNo","position","work1","work2","work3","work4","work5","pending1","pending2","issue1","issue2"];
+var ids=["date","shift","reporter","employeeNo","position","work1","work2","work3","work4","work5","pending1","pending2","pending3","issue1","issue2","issue3"];
 var statusEl=document.getElementById("status"),saveTimer=null;
 function showStatus(s){statusEl.textContent=s}
 function readForm(){var d={};ids.forEach(function(id){d[id]=document.getElementById(id).value});return d}
