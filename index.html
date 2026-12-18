@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#193b60">
+<title>每日工作汇报</title>
+<style>
+:root{--navy:#193b60;--line:#c8d4e2;--paper:#fff;--bg:#e8eef5;--ink:#173653}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Microsoft YaHei",sans-serif;padding:0 5px calc(18px + env(safe-area-inset-bottom))}
+.wrap{width:100%;max-width:900px;margin:0 auto}
+header{height:72px;background:var(--navy);color:#fff;text-align:center;padding:10px 6px 7px;border-bottom:1px solid #d5deea}
+h1{font-size:21px;line-height:1.35;letter-spacing:2px;margin:0;font-weight:700}
+.sub{font-family:Georgia,serif;font-size:11px;font-weight:bold;margin-top:3px}
+.topgrid{display:grid;grid-template-columns:1.2fr 1fr;background:var(--navy);color:#fff;border-bottom:1px solid #c4d0de}
+.topfield{min-width:0;height:69px;padding:7px 9px;border-right:1px solid #d0d9e4;display:flex;flex-direction:column;justify-content:space-between}
+.topfield:last-child{border-right:0}
+.topfield label{font-size:12px;color:#e2eaf3}
+.topfield input,.topfield select{width:100%;height:38px;border:0;background:transparent;color:#fff;text-align:center;font-size:18px;padding:2px 4px;outline:none;appearance:auto;-webkit-appearance:auto}
+.topfield select option{color:#173653;background:#fff}
+.identity{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:7px 0 9px;border-bottom:1px solid var(--navy);margin-bottom:12px;gap:4px}
+.identity .field{text-align:center;min-width:0}
+.identity label{display:block;font-size:12px;color:#496784;margin-bottom:5px}
+.identity input{width:100%;border:0;background:transparent;text-align:center;color:#173653;font-size:13px;height:24px;padding:2px;outline:none;min-width:0}
+.identity input::placeholder{color:#6e849b;opacity:1}
+.section{margin:0 0 10px;background:var(--paper);border:1px solid var(--line)}
+.section-head{height:42px;display:grid;grid-template-columns:78px 1fr;border-bottom:1px solid var(--line);text-align:center;align-items:stretch}
+.section-no{background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold}
+.section-name{display:flex;align-items:center;justify-content:center;font-size:16px;color:#173653}
+.entry{display:grid;grid-template-columns:51px minmax(0,1fr);height:32px;min-height:0;align-items:stretch;border-bottom:1px solid var(--line)}
+.entry:last-child{border-bottom:0}
+.entry-no{display:flex;align-items:center;justify-content:center;padding:0;border-right:1px solid var(--line);font-size:14px;color:#173653}
+.entry textarea{display:block;width:100%;height:100%;min-height:0;max-height:none;align-self:stretch;border:0;border-radius:0;resize:none;padding:0 9px;font-family:inherit;font-size:13px;line-height:30px;color:#173653;background:#fff;outline:none;overflow:hidden}
+.entry textarea:focus{background:#fbfdff;box-shadow:inset 0 0 0 1px #7d9bb8}
+.entry textarea::placeholder{color:#9aa9b8}
+.footer{text-align:center;font-size:11px;color:#7890a9;margin:2px 0 14px}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 7px}
+button{min-width:0;height:46px;border:0;border-radius:7px;background:var(--navy);color:#fff;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;touch-action:manipulation;-webkit-appearance:none}
+button:active{opacity:.8}
+button.secondary{background:var(--navy)}
+button.danger{background:#758ba3}
+.status{text-align:center;min-height:17px;font-size:11px;color:#607b98;padding:2px}
+.note{text-align:center;font-size:11px;color:#7890a9;line-height:1.5;margin:0 0 4px}
+@media(max-width:480px){
+  body{padding-left:4px;padding-right:4px}
+  header{height:68px;padding-top:8px}
+  h1{font-size:20px}
+  .topfield{height:65px;padding:6px}
+  .topfield input,.topfield select{font-size:16px}
+  .identity{margin-bottom:15px;padding:8px 0 11px}
+  .section{margin-bottom:9px}
+  .section-head{height:38px;grid-template-columns:48px 1fr}
+  .section-no{font-size:18px}
+  .section-name{font-size:15px}
+  .entry{grid-template-columns:42px minmax(0,1fr);height:30px;min-height:0;align-items:stretch}
+  .entry textarea{width:100%;height:100%;min-height:0;max-height:none;padding:0 7px;font-size:13px;line-height:28px;overflow:hidden}
+  .entry-no{align-items:center;padding:0}
+  .actions{gap:5px}
+  button{height:44px;font-size:12px;padding:0 2px}
+}
+@media print{
+  body{background:#fff;padding:0}
+  .wrap{max-width:none}
+  header,.topgrid,.section-no{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .actions,.status,.note{display:none!important}
+  .section{break-inside:avoid}
+  .entry{height:auto;min-height:38px}.entry textarea{resize:none;min-height:38px;height:38px;line-height:36px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>每日工作汇报</h1>
+  <div class="sub">DAILY WORK REPORT</div>
+</header>
+
+<div class="topgrid">
+  <div class="topfield">
+    <label for="date">汇报日期</label>
+    <input id="date" type="date">
+  </div>
+  <div class="topfield">
+    <label for="shift">班次</label>
+    <select id="shift"><option value="">请选择</option><option>白班</option><option>中班</option><option>夜班</option><option>白转夜班</option><option>夜转白班</option></select>
+  </div>
+</div>
+
+<div class="identity">
+  <div class="field"><label for="reporter">汇报人</label><input id="reporter" type="text" placeholder="请输入姓名" autocomplete="name"></div>
+  <div class="field"><label for="employeeNo">工号</label><input id="employeeNo" type="text" placeholder="请输入工号"></div>
+  <div class="field"><label for="position">岗位</label><input id="position" type="text" placeholder="请输入岗位"></div>
+</div>
+
+<section class="section">
+  <div class="section-head"><div class="section-no">01</div><div class="section-name">今日工作内容</div></div>
+  <div class="entry"><div class="entry-no">1.</div><textarea rows="1" id="work1" aria-label="今日工作内容1"></textarea></div>
+  <div class="entry"><div class="entry-no">2.</div><textarea rows="1" id="work2" aria-label="今日工作内容2"></textarea></div>
+  <div class="entry"><div class="entry-no">3.</div><textarea rows="1" id="work3" aria-label="今日工作内容3"></textarea></div>
+  <div class="entry"><div class="entry-no">4.</div><textarea rows="1" id="work4" aria-label="今日工作内容4"></textarea></div>
+  <div class="entry"><div class="entry-no">5.</div><textarea rows="1" id="work5" aria-label="今日工作内容5"></textarea></div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div class="section-no">02</div><div class="section-name">未完成工作</div></div>
+  <div class="entry"><div class="entry-no">1.</div><textarea rows="1" id="pending1" aria-label="未完成工作1"></textarea></div>
+  <div class="entry"><div class="entry-no">2.</div><textarea rows="1" id="pending2" aria-label="未完成工作2"></textarea></div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div class="section-no">03</div><div class="section-name">未解决问题</div></div>
+  <div class="entry"><div class="entry-no">1.</div><textarea rows="1" id="issue1" aria-label="未解决问题1"></textarea></div>
+  <div class="entry"><div class="entry-no">2.</div><textarea rows="1" id="issue2" aria-label="未解决问题2"></textarea></div>
+</section>
+
+<div class="footer">每日工作总结 · 认真负责 · 持续进步</div>
+<div class="actions">
+  <button id="saveBtn" type="button">保存本次内容</button>
+  <button class="secondary" id="printBtn" type="button">打印 / 保存 PDF</button>
+  <button class="danger" id="clearBtn" type="button">清空并重新填写</button>
+</div>
+<div class="status" id="status" role="status" aria-live="polite">填写内容自动保存在当前设备的浏览器；点击“保存本次内容”可手动保存</div>
+<p class="note">本页面仅在当前设备、当前浏览器保存数据。清除浏览器网站数据或更换浏览器，可能导致已保存内容丢失。</p>
+</div>
+<script>
+(function(){
+"use strict";
+var STORAGE_KEY="daily_work_report_local_v2";
+var ids=["date","shift","reporter","employeeNo","position","work1","work2","work3","work4","work5","pending1","pending2","issue1","issue2"];
+var statusEl=document.getElementById("status"),saveTimer=null;
+function showStatus(s){statusEl.textContent=s}
+function readForm(){var d={};ids.forEach(function(id){d[id]=document.getElementById(id).value});return d}
+function save(show){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(readForm()));if(show)showStatus("保存成功，内容已保存在这台设备的浏览器中");return true}catch(e){showStatus("保存失败，请使用 Safari 正常网页模式打开");return false}}
+function restore(){try{var raw=localStorage.getItem(STORAGE_KEY);if(!raw)return;var d=JSON.parse(raw);ids.forEach(function(id){if(Object.prototype.hasOwnProperty.call(d,id))document.getElementById(id).value=d[id]||""});showStatus("已恢复上次保存在本机的内容")}catch(e){showStatus("读取本地保存内容失败")}}
+ids.forEach(function(id){var el=document.getElementById(id);el.addEventListener("input",function(){showStatus("内容已修改，正在自动保存…");if(saveTimer)clearTimeout(saveTimer);saveTimer=setTimeout(function(){save(false);showStatus("已自动保存到本机")},350)});el.addEventListener("change",function(){save(false);showStatus("已自动保存到本机")})});
+document.getElementById("saveBtn").addEventListener("click",function(){var b=this;if(save(true)){b.textContent="已保存 ✓";setTimeout(function(){b.textContent="保存本次内容"},1800)}});
+document.getElementById("printBtn").addEventListener("click",function(){save(false);window.print()});
+document.getElementById("clearBtn").addEventListener("click",function(){if(!window.confirm("确定清空本次填写内容及本机保存的数据吗？此操作无法撤销。"))return;ids.forEach(function(id){document.getElementById(id).value=""});try{localStorage.removeItem(STORAGE_KEY)}catch(e){}showStatus("内容已清空")});
+restore();
+if(!document.getElementById("date").value){var n=new Date(),local=new Date(n.getTime()-n.getTimezoneOffset()*60000).toISOString().slice(0,10);document.getElementById("date").value=local}
+})();
+</script>
+</body>
+</html>
